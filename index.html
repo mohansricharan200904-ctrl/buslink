@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BusLink | Smart Transport Platform</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="nav-inner">
+
+        <a class="brand" href="index.html">
+            <div class="brand-icon">🚌</div>
+
+            <div>
+                <div class="brand-name">
+                    Bus<span>Link</span>
+                </div>
+
+                <small>TRACK • BOOK • MOVE FORWARD</small>
+            </div>
+        </a>
+
+        <nav>
+            <a href="#solutions">Solutions</a>
+            <a href="#features">Features</a>
+            <a href="#how">How it works</a>
+        </nav>
+
+        <div class="nav-buttons">
+
+            <a href="login.html" class="btn secondary">
+                Login
+            </a>
+
+            <a href="login.html" class="btn primary">
+                Get Started
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="pill">
+            ● Smart transport platform
+        </div>
+
+        <h1>
+            One platform.<br>
+            <span>Two journeys.</span>
+        </h1>
+
+        <p>
+            BusLink brings real-time bus tracking, smart gate
+            verification, fleet management and direct travel
+            booking into one connected platform.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="login.html" class="btn primary large">
+                Explore BusLink →
+            </a>
+
+            <button class="btn secondary large"
+                    onclick="showDemo()">
+                See Demo
+            </button>
+
+        </div>
+
+        <div class="mini-stats">
+
+            <div>
+                <strong>Live</strong>
+                <span>GPS Tracking</span>
+            </div>
+
+            <div class="line"></div>
+
+            <div>
+                <strong>Smart</strong>
+                <span>Gate Verification</span>
+            </div>
+
+            <div class="line"></div>
+
+            <div>
+                <strong>Direct</strong>
+                <span>Travel Booking</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-dashboard">
+
+        <div class="dashboard-top">
+
+            <div>
+                <small>LIVE BUS NETWORK</small>
+                <h3>Today's Overview</h3>
+            </div>
+
+            <span class="live">
+                ● LIVE
+            </span>
+
+        </div>
+
+        <div class="map">
+
+            <div class="map-road r1"></div>
+            <div class="map-road r2"></div>
+            <div class="map-road r3"></div>
+
+            <div class="route"></div>
+
+            <div class="map-pin start">●</div>
+
+            <div class="bus-marker">
+                🚌
+            </div>
+
+            <div class="map-pin end">●</div>
+
+            <div class="map-label school">
+                <b>School Campus</b>
+                <small>Started 8:15 AM</small>
+            </div>
+
+            <div class="map-label bus-label">
+                <b>BUS 102</b>
+                <small>Arriving in 5 min</small>
+            </div>
+
+            <div class="map-label gate">
+                <b>Main Gate</b>
+                <small>2.4 km away</small>
+            </div>
+
+        </div>
+
+        <div class="dashboard-stats">
+
+            <div>
+                <small>Active Buses</small>
+                <strong>24</strong>
+            </div>
+
+            <div>
+                <small>On Route</small>
+                <strong>18</strong>
+            </div>
+
+            <div>
+                <small>Today's Trips</small>
+                <strong>67</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="problem-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <small>THE PROBLEM</small>
+
+            <h2>
+                Transport information is
+                <span>still fragmented.</span>
+            </h2>
+
+            <p>
+                Institutions and smaller operators often depend
+                on manual processes, calls and disconnected systems.
+            </p>
+
+        </div>
+
+
+        <div class="problem-grid">
+
+            <div class="info-card">
+                <div class="icon blue">📍</div>
+                <h3>No live visibility</h3>
+                <p>
+                    Parents and passengers may not know
+                    where their bus currently is.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon orange">📝</div>
+                <h3>Manual records</h3>
+                <p>
+                    Bus entry, exit and fleet records
+                    can require repetitive manual work.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon purple">📞</div>
+                <h3>Disconnected communication</h3>
+                <p>
+                    Drivers, administrators and passengers
+                    depend on calls and messages.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon green">🏪</div>
+                <h3>Small operators</h3>
+                <p>
+                    Local travel operators need better
+                    digital reach and booking tools.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="solutions-section" id="solutions">
+
+    <div class="container">
+
+        <div class="section-title center">
+
+            <small>ONE PLATFORM</small>
+
+            <h2>
+                Built for two transport
+                <span>ecosystems.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="solution-grid">
+
+            <div class="solution">
+
+                <div class="solution-number">
+                    01
+                </div>
+
+                <div class="solution-icon">
+                    🏫
+                </div>
+
+                <small>INSTITUTIONS</small>
+
+                <h3>
+                    Schools & Colleges
+                </h3>
+
+                <p>
+                    Digitize institutional bus fleets,
+                    track vehicles and verify gate entry
+                    and exit.
+                </p>
+
+                <ul>
+                    <li>✓ Live GPS tracking</li>
+                    <li>✓ QR/barcode gate scanning</li>
+                    <li>✓ Fleet management</li>
+                    <li>✓ Parent visibility</li>
+                </ul>
+
+                <a href="login.html">
+                    Open Institution Demo →
+                </a>
+
+            </div>
+
+
+            <div class="solution">
+
+                <div class="solution-number">
+                    02
+                </div>
+
+                <div class="solution-icon">
+                    🚌
+                </div>
+
+                <small>LOCAL OPERATORS</small>
+
+                <h3>
+                    Travel Marketplace
+                </h3>
+
+                <p>
+                    Allow local and intercity operators
+                    to digitize their buses, routes and
+                    direct bookings.
+                </p>
+
+                <ul>
+                    <li>✓ Register buses</li>
+                    <li>✓ Add routes & schedules</li>
+                    <li>✓ Direct bookings</li>
+                    <li>✓ Live bus visibility</li>
+                </ul>
+
+                <a href="login.html">
+                    Open Operator Demo →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="features" id="features">
+
+    <div class="container">
+
+        <div class="section-title center">
+
+            <small>CORE FEATURES</small>
+
+            <h2>
+                Everything in
+                <span>one place.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <div class="feature">
+                <span>📍</span>
+                <h3>Live Tracking</h3>
+                <p>Real-time bus location visualization.</p>
+            </div>
+
+            <div class="feature">
+                <span>▣</span>
+                <h3>Gate Scanner</h3>
+                <p>Automatic bus entry and exit records.</p>
+            </div>
+
+            <div class="feature">
+                <span>☁</span>
+                <h3>Central Database</h3>
+                <p>Bus, driver, route and trip information.</p>
+            </div>
+
+            <div class="feature">
+                <span>🎫</span>
+                <h3>Online Booking</h3>
+                <p>Passengers can find and book buses.</p>
+            </div>
+
+            <div class="feature">
+                <span>📊</span>
+                <h3>Fleet Dashboard</h3>
+                <p>Complete operational visibility.</p>
+            </div>
+
+            <div class="feature">
+                <span>🔔</span>
+                <h3>Alerts</h3>
+                <p>Important trip and arrival notifications.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="how" id="how">
+
+    <div class="container">
+
+        <div class="section-title center">
+
+            <small>HOW IT WORKS</small>
+
+            <h2>
+                From registration
+                <span>to journey.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="steps">
+
+            <div class="step">
+                <b>01</b>
+                <div>🚌</div>
+                <h3>Register</h3>
+                <p>Add buses and operators.</p>
+            </div>
+
+            <i>→</i>
+
+            <div class="step">
+                <b>02</b>
+                <div>📍</div>
+                <h3>Track</h3>
+                <p>Monitor live bus movement.</p>
+            </div>
+
+            <i>→</i>
+
+            <div class="step">
+                <b>03</b>
+                <div>▣</div>
+                <h3>Verify</h3>
+                <p>Scan institutional buses.</p>
+            </div>
+
+            <i>→</i>
+
+            <div class="step">
+                <b>04</b>
+                <div>🎫</div>
+                <h3>Book</h3>
+                <p>Connect passengers with buses.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="cta">
+
+    <div class="container">
+
+        <div class="cta-box">
+
+            <div>
+                <small>BUSLINK</small>
+
+                <h2>
+                    Ready to make transport smarter?
+                </h2>
+
+                <p>
+                    Experience the interactive BusLink prototype.
+                </p>
+            </div>
+
+            <a href="login.html"
+               class="btn white large">
+                Enter Prototype →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    <div class="container footer-inner">
+
+        <div>
+            <strong>BusLink</strong>
+            <p>
+                Track • Book • Move Forward
+            </p>
+        </div>
+
+        <span>
+            © 2026 BusLink Prototype
+        </span>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+function showDemo() {
+
+    alert(
+        "BusLink Demo\n\n" +
+        "1. Login\n" +
+        "2. Choose a role\n" +
+        "3. Explore the dashboard\n" +
+        "4. Simulate tracking, gate scanning and booking"
+    );
+
+}
+
+</script>
+
+</body>
+</html>

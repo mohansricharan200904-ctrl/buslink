@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BusLink | Login</title>
+
+    <link rel="stylesheet" href="login.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="login-page">
+
+
+    <!-- LEFT -->
+
+    <section class="login-left">
+
+        <a href="index.html" class="logo">
+
+            <div class="logo-icon">
+                🚌
+            </div>
+
+            <div>
+                <strong>
+                    Bus<span>Link</span>
+                </strong>
+
+                <small>
+                    TRACK • BOOK • MOVE FORWARD
+                </small>
+            </div>
+
+        </a>
+
+
+        <div class="left-content">
+
+            <span>
+                SMART TRANSPORT PLATFORM
+            </span>
+
+            <h1>
+                Move smarter.<br>
+                <strong>Travel better.</strong>
+            </h1>
+
+            <p>
+                One platform connecting institutions,
+                operators, drivers, parents and passengers.
+            </p>
+
+            <div class="feature">
+
+                <b>📍</b>
+
+                <div>
+                    <strong>Live Bus Tracking</strong>
+                    <small>
+                        Know where your bus is.
+                    </small>
+                </div>
+
+            </div>
+
+            <div class="feature">
+
+                <b>▣</b>
+
+                <div>
+                    <strong>Smart Gate Verification</strong>
+                    <small>
+                        Track entry and exit automatically.
+                    </small>
+                </div>
+
+            </div>
+
+            <div class="feature">
+
+                <b>🎫</b>
+
+                <div>
+                    <strong>Direct Booking</strong>
+                    <small>
+                        Connect local operators to passengers.
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <footer>
+            Safer Journeys • Smarter Management • Stronger Communities
+        </footer>
+
+    </section>
+
+
+    <!-- RIGHT -->
+
+    <section class="login-right">
+
+        <div class="login-box">
+
+            <div class="mobile-logo">
+
+                <div class="logo-icon">
+                    🚌
+                </div>
+
+                <strong>
+                    Bus<span>Link</span>
+                </strong>
+
+            </div>
+
+
+            <span class="welcome">
+                WELCOME BACK
+            </span>
+
+            <h2>
+                Sign in to BusLink
+            </h2>
+
+            <p>
+                Choose your role to explore the prototype.
+            </p>
+
+
+            <form id="loginForm">
+
+                <label>
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="you@example.com"
+                    required
+                >
+
+
+                <label>
+                    Password
+                </label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="showPassword">
+                        👁
+                    </button>
+
+                </div>
+
+
+                <label>
+                    Continue as
+                </label>
+
+                <select id="role">
+
+                    <option value="institution">
+                        Institution Admin
+                    </option>
+
+                    <option value="operator">
+                        Local Travel Operator
+                    </option>
+
+                    <option value="driver">
+                        Driver
+                    </option>
+
+                    <option value="parent">
+                        Parent / Student
+                    </option>
+
+                    <option value="passenger">
+                        Passenger
+                    </option>
+
+                </select>
+
+
+                <button
+                    type="submit"
+                    class="login-btn">
+
+                    Continue →
+                
+                </button>
+
+            </form>
+
+
+            <div id="message"></div>
+
+
+            <div class="demo-note">
+
+                <strong>
+                    Prototype mode
+                </strong>
+
+                <p>
+                    Any valid email and password will
+                    open the selected demo dashboard.
+                </p>
+
+            </div>
+
+
+            <a href="index.html"
+               class="back">
+
+                ← Back to homepage
+
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+const form =
+    document.getElementById("loginForm");
+
+const password =
+    document.getElementById("password");
+
+const showPassword =
+    document.getElementById("showPassword");
+
+const role =
+    document.getElementById("role");
+
+const message =
+    document.getElementById("message");
+
+
+/* SHOW PASSWORD */
+
+showPassword.addEventListener("click", () => {
+
+    if (password.type === "password") {
+
+        password.type = "text";
+        showPassword.textContent = "🙈";
+
+    } else {
+
+        password.type = "password";
+        showPassword.textContent = "👁";
+
+    }
+
+});
+
+
+/* LOGIN */
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const pass =
+        password.value.trim();
+
+    if (!email || !pass) {
+
+        message.className = "error";
+
+        message.textContent =
+            "Please enter your email and password.";
+
+        return;
+    }
+
+
+    /* SAVE ROLE */
+
+    localStorage.setItem(
+        "buslinkRole",
+        role.value
+    );
+
+    localStorage.setItem(
+        "buslinkUser",
+        email
+    );
+
+
+    message.className = "success";
+
+    message.textContent =
+        "Login successful. Opening dashboard...";
+
+
+    setTimeout(() => {
+
+        window.location.href =
+            "dashboard.html";
+
+    }, 600);
+
+});
+
+</script>
+
+</body>
+</html>

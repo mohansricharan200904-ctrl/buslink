@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BusLink | Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="app">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="side-brand">
+
+            <div class="brand-icon">🚌</div>
+
+            <strong>
+                Bus<span>Link</span>
+            </strong>
+
+        </div>
+
+
+        <div class="role-box">
+
+            <small>LOGGED IN AS</small>
+
+            <strong id="roleName">
+                Institution Admin
+            </strong>
+
+        </div>
+
+
+        <nav class="side-nav">
+
+            <button
+                class="nav-item active"
+                onclick="showPage('overview',this)">
+                <span>▦</span>
+                Overview
+            </button>
+
+            <button
+                class="nav-item"
+                onclick="showPage('tracking',this)">
+                <span>📍</span>
+                Live Tracking
+            </button>
+
+            <button
+                class="nav-item"
+                onclick="showPage('buses',this)">
+                <span>🚌</span>
+                My Buses
+            </button>
+
+            <button
+                class="nav-item"
+                onclick="showPage('gate',this)">
+                <span>▣</span>
+                Gate Scanner
+            </button>
+
+            <button
+                class="nav-item"
+                onclick="showPage('travel',this)">
+                <span>🎫</span>
+                Travel Booking
+            </button>
+
+        </nav>
+
+
+        <button class="logout" onclick="logout()">
+            ↪ Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+        <header class="topbar">
+
+            <div>
+
+                <small id="pageLabel">
+                    OVERVIEW
+                </small>
+
+                <h1 id="pageTitle">
+                    Transport Dashboard
+                </h1>
+
+            </div>
+
+
+            <div class="user-area">
+
+                <div class="notification">
+                    🔔
+                    <span>3</span>
+                </div>
+
+                <div class="avatar">
+                    M
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW -->
+
+        <section id="overview" class="page active">
+
+            <div class="welcome-card">
+
+                <div>
+
+                    <small>
+                        GOOD MORNING
+                    </small>
+
+                    <h2>
+                        Welcome to BusLink 👋
+                    </h2>
+
+                    <p>
+                        Monitor your fleet, track buses
+                        and manage daily transport operations.
+                    </p>
+
+                </div>
+
+                <button
+                    class="primary-btn"
+                    onclick="simulateRefresh()">
+
+                    Refresh Data ↻
+
+                </button>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat">
+
+                    <small>ACTIVE BUSES</small>
+                    <strong>24</strong>
+                    <span class="positive">
+                        ↑ 12% today
+                    </span>
+
+                </div>
+
+                <div class="stat">
+
+                    <small>ON ROUTE</small>
+                    <strong>18</strong>
+                    <span>
+                        75% of fleet
+                    </span>
+
+                </div>
+
+                <div class="stat">
+
+                    <small>TODAY'S TRIPS</small>
+                    <strong>67</strong>
+                    <span>
+                        42 completed
+                    </span>
+
+                </div>
+
+                <div class="stat">
+
+                    <small>GATE EVENTS</small>
+                    <strong id="gateCount">128</strong>
+                    <span>
+                        Last: 2 mins ago
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="two-column">
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <small>LIVE FLEET</small>
+                            <h3>Bus Status</h3>
+                        </div>
+
+                        <button onclick="showPage('tracking')">
+                            View map →
+                        </button>
+
+                    </div>
+
+
+                    <div class="bus-row">
+
+                        <div class="bus-dot green">
+                            🚌
+                        </div>
+
+                        <div class="bus-info">
+                            <strong>BUS 102</strong>
+                            <span>
+                                Campus → Kukatpally
+                            </span>
+                        </div>
+
+                        <div class="status green-text">
+                            ON ROUTE
+                        </div>
+
+                    </div>
+
+
+                    <div class="bus-row">
+
+                        <div class="bus-dot blue">
+                            🚌
+                        </div>
+
+                        <div class="bus-info">
+                            <strong>BUS 104</strong>
+                            <span>
+                                Campus → Gachibowli
+                            </span>
+                        </div>
+
+                        <div class="status blue-text">
+                            STOPPED
+                        </div>
+
+                    </div>
+
+
+                    <div class="bus-row">
+
+                        <div class="bus-dot orange">
+                            🚌
+                        </div>
+
+                        <div class="bus-info">
+                            <strong>BUS 108</strong>
+                            <span>
+                                Campus → Miyapur
+                            </span>
+                        </div>
+
+                        <div class="status orange-text">
+                            DELAYED
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <small>RECENT ACTIVITY</small>
+                            <h3>Gate Events</h3>
+                        </div>
+
+                        <button onclick="showPage('gate')">
+                            View all →
+                        </button>
+
+                    </div>
+
+
+                    <div class="activity">
+
+                        <span class="activity-icon success">
+                            ✓
+                        </span>
+
+                        <div>
+                            <strong>BUS 102 entered</strong>
+                            <small>Main Gate • 08:41 AM</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity">
+
+                        <span class="activity-icon success">
+                            ✓
+                        </span>
+
+                        <div>
+                            <strong>BUS 104 entered</strong>
+                            <small>Main Gate • 08:43 AM</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity">
+
+                        <span class="activity-icon warning">
+                            !
+                        </span>
+
+                        <div>
+                            <strong>BUS 108 delayed</strong>
+                            <small>Route 03 • 08:47 AM</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRACKING -->
+
+        <section id="tracking" class="page">
+
+            <div class="page-actions">
+
+                <div>
+                    <h2>Live Bus Tracking</h2>
+                    <p>
+                        Simulated real-time fleet tracking.
+                    </p>
+                </div>
+
+                <button
+                    class="primary-btn"
+                    onclick="moveBus()">
+                    Simulate Movement
+                </button>
+
+            </div>
+
+
+            <div class="tracking-layout">
+
+                <div class="large-map">
+
+                    <div class="route-map"></div>
+
+                    <div id="movingBus"
+                         class="moving-bus">
+                        🚌
+                    </div>
+
+                    <div class="map-point p1">
+                        School
+                    </div>
+
+                    <div class="map-point p2">
+                        Main Gate
+                    </div>
+
+                    <div class="map-point p3">
+                        Kukatpally
+                    </div>
+
+                </div>
+
+
+                <div class="bus-details">
+
+                    <small>SELECTED BUS</small>
+
+                    <h2>
+                        BUS 102
+                    </h2>
+
+                    <div class="detail">
+
+                        <span>Status</span>
+                        <strong class="green-text">
+                            ● ON ROUTE
+                        </strong>
+
+                    </div>
+
+                    <div class="detail">
+
+                        <span>Route</span>
+                        <strong>
+                            Campus → Kukatpally
+                        </strong>
+
+                    </div>
+
+                    <div class="detail">
+
+                        <span>Speed</span>
+                        <strong>
+                            <span id="speed">
+                                34
+                            </span> km/h
+                        </strong>
+
+                    </div>
+
+                    <div class="detail">
+
+                        <span>ETA</span>
+                        <strong>
+                            5 minutes
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="outline-btn"
+                        onclick="alert('Bus details opened in prototype mode.')">
+
+                        View Bus Details
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BUSES -->
+
+        <section id="buses" class="page">
+
+            <div class="page-actions">
+
+                <div>
+
+                    <h2>
+                        My Buses
+                    </h2>
+
+                    <p>
+                        Manage your registered fleet.
+                    </p>
+
+                </div>
+
+                <button
+                    class="primary-btn"
+                    onclick="addBus()">
+
+                    + Add Bus
+
+                </button>
+
+            </div>
+
+
+            <div class="panel table-panel">
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+                        <th>Bus</th>
+                        <th>Registration</th>
+                        <th>Driver</th>
+                        <th>Route</th>
+                        <th>Status</th>
+                    </tr>
+
+                    </thead>
+
+                    <tbody id="busTable">
+
+                    <tr>
+                        <td><strong>BUS 102</strong></td>
+                        <td>TS09AB102</td>
+                        <td>Ravi Kumar</td>
+                        <td>Kukatpally</td>
+                        <td>
+                            <span class="badge green">
+                                Active
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>BUS 104</strong></td>
+                        <td>TS09AB104</td>
+                        <td>Arun Rao</td>
+                        <td>Gachibowli</td>
+                        <td>
+                            <span class="badge blue">
+                                Stopped
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>BUS 108</strong></td>
+                        <td>TS09AB108</td>
+                        <td>Rahul</td>
+                        <td>Miyapur</td>
+                        <td>
+                            <span class="badge orange">
+                                Delayed
+                            </span>
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- GATE -->
+
+        <section id="gate" class="page">
+
+            <div class="page-actions">
+
+                <div>
+
+                    <h2>
+                        Smart Gate Scanner
+                    </h2>
+
+                    <p>
+                        Simulate QR/barcode bus verification.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="gate-container">
+
+                <div class="scanner-card">
+
+                    <div class="scanner-frame">
+
+                        <div class="scan-corners"></div>
+
+                        <div class="scan-line"></div>
+
+                        <span>
+                            ▣
+                        </span>
+
+                    </div>
+
+
+                    <h3>
+                        Scan Bus QR / Barcode
+                    </h3>
+
+                    <p>
+                        In the real system the scanner
+                        will identify the registered bus.
+                    </p>
+
+
+                    <button
+                        class="primary-btn"
+                        onclick="scanBus()">
+
+                        Scan BUS QR
+
+                    </button>
+
+                </div>
+
+
+                <div class="panel gate-history">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <small>RECENT EVENTS</small>
+                            <h3>Gate Activity</h3>
+                        </div>
+
+                    </div>
+
+                    <div id="gateHistory">
+
+                        <div class="history-item">
+                            <strong>
+                                BUS 102
+                            </strong>
+                            <span>
+                                ENTRY • 08:41 AM
+                            </span>
+                        </div>
+
+                        <div class="history-item">
+                            <strong>
+                                BUS 104
+                            </strong>
+                            <span>
+                                ENTRY • 08:43 AM
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRAVEL -->
+
+        <section id="travel" class="page">
+
+            <div class="page-actions">
+
+                <div>
+
+                    <h2>
+                        Travel Marketplace
+                    </h2>
+
+                    <p>
+                        Search and book local/intercity buses.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="search-box">
+
+                <div>
+
+                    <label>
+                        From
+                    </label>
+
+                    <input
+                        id="fromCity"
+                        value="Hyderabad">
+
+                </div>
+
+                <div>
+
+                    <label>
+                        To
+                    </label>
+
+                    <input
+                        id="toCity"
+                        value="Vijayawada">
+
+                </div>
+
+                <div>
+
+                    <label>
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="travelDate">
+
+                </div>
+
+                <button
+                    class="primary-btn"
+                    onclick="searchBuses()">
+
+                    Search Buses
+
+                </button>
+
+            </div>
+
+
+            <div id="searchResults"></div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
